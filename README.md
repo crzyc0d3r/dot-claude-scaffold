@@ -1,4 +1,4 @@
-# dot-claude-scaffold
+# Generate and validate a Claude Code project layout
 
 A generator and linter for the `.claude/` configuration layout that
 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) reads from a
@@ -57,15 +57,7 @@ honest with `validate` in CI.
 
 ## How the pieces fit
 
-```mermaid
-flowchart LR
-    CLI[cli.py] -->|init| GEN[generator.py<br/>templates]
-    CLI -->|validate| VAL[validator.py]
-    GEN -->|writes| FS[(project dir<br/>CLAUDE.md + .claude/)]
-    VAL -->|reads| FS
-    VAL --> FM[frontmatter.py]
-    VAL -->|report| OUT[OK / WARN / ERROR<br/>exit code]
-```
+![Generate and validate a Claude Code project layout · Architecture and data flow](docs/architecture.svg)
 
 ## Validation rules
 
