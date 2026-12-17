@@ -1,46 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="841" height="440" viewBox="0 0 841 440" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="952" height="557" viewBox="0 0 952 557" role="img" aria-labelledby="title description">
   <title id="title">Generate and validate a Claude Code project layout · Architecture and data flow</title>
   <desc id="description">cli.py → generator.py templates (init). cli.py → validator.py (validate). generator.py templates → project dir CLAUDE.md + .claude/ (writes). validator.py → project dir CLAUDE.md + .claude/ (reads). validator.py → frontmatter.py. validator.py → OK / WARN / ERROR exit code (report).</desc>
   <style>
-    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
-    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
-    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
-    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
-    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
-    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
-    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
-    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
-    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
-    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
-    @media(prefers-color-scheme:dark){
-      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
-      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
-    }
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; fill: #f1f5fc; font-weight: 700; letter-spacing: -.3px; }
+    .hero { fill: currentColor; font-weight: 700; letter-spacing: -.6px; }
+    .detail { fill: #c0cfe2; font-weight: 400; letter-spacing: 0; }
+    .inverse { fill: #10213a; }
+    .label { fill: currentColor; font-weight: 600; letter-spacing: 0; }
+    .line,.glyph { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .return { stroke-dasharray: 8 8; }
+    .inverse.detail { fill: #213a5b; }
   </style>
-  <defs>
-    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
-    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
-    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
-    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
-  </defs>
-  <rect x="1" y="1" width="839" height="438" rx="22" class="page"/>
-  <g transform="translate(26 26)">
-    <g class="gray"><path d="M254.22,68.41 C239.93,89.37 221.25,116.76 205.31,140.14" class="edge-bg"/><path d="M254.22,68.41 C239.93,89.37 221.25,116.76 205.31,140.14" class="edge"/><polygon class="arrow" points="208.5,141.86 199.72,148.34 202.54,137.8"/></g>
-    <g class="gray"><path d="M301.3,68.41 C317.45,90.61 338.83,120.01 356.44,144.23" class="edge-bg"/><path d="M301.3,68.41 C317.45,90.61 338.83,120.01 356.44,144.23" class="edge"/><polygon class="arrow" points="359.29,142.01 362.43,152.46 353.46,146.25"/></g>
-    <g class="gray"><path d="M163.71,228.44 C159.13,249.12 153.37,275.12 148.37,297.67" class="edge-bg"/><path d="M163.71,228.44 C159.13,249.12 153.37,275.12 148.37,297.67" class="edge"/><polygon class="arrow" points="151.9,298.43 146.15,307.71 144.86,296.87"/></g>
-    <g class="gray"><path d="M340.88,224.29 C312.44,243.66 275.53,268.28 242,289 233.75,294.1 225.05,299.31 216.34,304.44" class="edge-bg"/><path d="M340.88,224.29 C312.44,243.66 275.53,268.28 242,289 233.75,294.1 225.05,299.31 216.34,304.44" class="edge"/><polygon class="arrow" points="218.18,307.54 207.46,309.61 214.55,301.31"/></g>
-    <g class="gray"><path d="M391.94,224.12 C393.93,246.58 396.59,276.63 398.8,301.61" class="edge-bg"/><path d="M391.94,224.12 C393.93,246.58 396.59,276.63 398.8,301.61" class="edge"/><polygon class="arrow" points="402.38,301.15 399.7,311.73 395.2,301.79"/></g>
-    <g class="gray"><path d="M446.14,224.31 C486.17,247.65 540.1,279.09 583.79,304.56" class="edge-bg"/><path d="M446.14,224.31 C486.17,247.65 540.1,279.09 583.79,304.56" class="edge"/><polygon class="arrow" points="585.34,301.29 592.42,309.59 581.7,307.52"/></g>
-    <g class="ink"><rect class="node" x="204" y="0" width="146" height="68" rx="14"/><circle class="well" cx="235" cy="34" r="20"/><use xlink:href="#i-code" transform="translate(221.8,20.8) scale(.55)"/><text x="298" y="40" class="main">cli.py</text></g>
-    <g class="blue"><rect class="node" x="78" y="152" width="188" height="76" rx="14"/><circle class="well" cx="109" cy="190" r="20"/><use xlink:href="#i-code" transform="translate(95.8,176.8) scale(.55)"/><text x="193" y="184.5" class="main">generator.py</text><text x="193" y="207.5" class="sub">templates</text></g>
-    <g class="violet"><rect class="node" x="299.5" y="156" width="179" height="68" rx="14"/><circle class="well" cx="330.5" cy="190" r="20"/><use xlink:href="#i-shield" transform="translate(317.3,176.8) scale(.55)"/><text x="410" y="196" class="main">validator.py</text></g>
-    <g class="green"><rect class="node" x="0" y="312" width="274" height="76" rx="14"/><circle class="well" cx="31" cy="350" r="20"/><use xlink:href="#i-db" transform="translate(17.8,336.8) scale(.55)"/><text x="158" y="344.5" class="main">project dir</text><text x="158" y="367.5" class="sub">CLAUDE.md + .claude/</text></g>
-    <g class="blue"><rect class="node" x="301" y="316" width="204" height="68" rx="14"/><circle class="well" cx="332" cy="350" r="20"/><use xlink:href="#i-code" transform="translate(318.8,336.8) scale(.55)"/><text x="424" y="356" class="main">frontmatter.py</text></g>
-    <g class="green"><rect class="node" x="531.5" y="312" width="257" height="76" rx="14"/><circle class="well" cx="562.5" cy="350" r="20"/><use xlink:href="#i-check" transform="translate(549.3,336.8) scale(.55)"/><text x="681" y="344.5" class="main">OK / WARN / ERROR</text><text x="681" y="367.5" class="sub">exit code</text></g>
-    <g class="gray"><rect class="pill" x="240.99" y="94.99" width="47" height="30" rx="10"/><text x="264.49" y="115.59" class="badge">init</text></g>
-    <g class="gray"><rect class="pill" x="347.03" y="94.99" width="83" height="30" rx="10"/><text x="388.53" y="115.59" class="badge">validate</text></g>
-    <g class="gray"><rect class="pill" x="162.67" y="255" width="69" height="30" rx="10"/><text x="197.17" y="275.6" class="badge">writes</text></g>
-    <g class="gray"><rect class="pill" x="303.21" y="255" width="64" height="30" rx="10"/><text x="335.21" y="275.6" class="badge">reads</text></g>
-    <g class="gray"><rect class="pill" x="560.74" y="255" width="71" height="30" rx="10"/><text x="596.24" y="275.6" class="badge">report</text></g>
+  <rect x="1" y="1" width="950" height="555" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+    <g transform="translate(31 29)">
+  <g color="#57e0cb"><path d="M286.76,74.57 C270.64,97.41 249.57,127.27 231.59,152.75" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M286.76,74.57 C270.64,97.41 249.57,127.27 231.59,152.75"/><polygon points="235.19,154.63 225.29,161.69 228.47,150.2" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#8eb5ff"><path d="M339.87,74.57 C358.09,98.76 382.2,130.81 402.07,157.21" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M339.87,74.57 C358.09,98.76 382.2,130.81 402.07,157.21"/><polygon points="405.28,154.79 408.82,166.18 398.71,159.41" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#57e0cb"><path d="M184.67,325 C179.5,347.54 173,375.88 167.36,400.46" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M184.67,325 C179.5,347.54 173,375.88 167.36,400.46"/><polygon points="171.34,401.29 164.86,411.4 163.4,399.59" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#8eb5ff"><path d="M384.52,320.48 C352.44,341.59 310.8,368.43 272.98,391.01 263.67,396.57 253.86,402.25 244.03,407.84" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M384.52,320.48 C352.44,341.59 310.8,368.43 272.98,391.01 263.67,396.57 253.86,402.25 244.03,407.84"/><polygon points="246.11,411.22 234.02,413.47 242.01,404.43" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#8eb5ff"><path d="M442.11,320.29 C444.36,344.77 447.36,377.53 449.85,404.75" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M442.11,320.29 C444.36,344.77 447.36,377.53 449.85,404.75"/><polygon points="453.89,404.25 450.87,415.79 445.79,404.95" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#8eb5ff"><path d="M503.25,320.5 C548.4,345.94 609.24,380.21 658.52,407.97" stroke="#101b2a" stroke-width="6.5" fill="none"/><path class="line" d="M503.25,320.5 C548.4,345.94 609.24,380.21 658.52,407.97"/><polygon points="660.27,404.41 668.26,413.45 656.16,411.2" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></g>
+  <g color="#dae8fa"><rect x="230.11" y="0" width="164.69" height="74.12" rx="37.06" fill="#dae8fa" stroke="#dae8fa" stroke-width="1.7"/><text x="312.46" y="44.65" class="inverse" font-size="23">cli.py</text></g>
+  <g color="#57e0cb"><text x="194.02" y="198.43" class="hero" font-size="26">generator.py</text><text x="194.02" y="226.44" class="detail" font-size="23">templates</text><g transform="translate(93.98 248.18) scale(0.8336)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="43" y="5" width="154" height="70" rx="8" fill="currentColor" fill-opacity=".08" stroke-opacity=".35"/><path d="M43 24H197" stroke-opacity=".45"/><circle cx="55" cy="15" r="2.5" fill="currentColor" stroke="none"/><circle cx="64" cy="15" r="2.5" fill="currentColor" stroke="none"/><circle cx="73" cy="15" r="2.5" fill="currentColor" stroke="none"/><path d="M100 36L83 48 100 60M140 36L157 48 140 60M125 33L115 64" stroke-width="3"/></g></g></g>
+  <g color="#8eb5ff"><text x="438.8" y="212.18" class="hero" font-size="26">validator.py</text><g transform="translate(343.84 245.51) scale(0.7913)" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M120 5L149 16V32Q149 57 120 75Q91 57 91 32V16Z" fill="currentColor" fill-opacity=".08" stroke-opacity=".35"/><path d="M106 37L116 47 135 26" stroke-width="4"/><path d="M40 21h39" stroke-width="4" opacity="0.65"/><path d="M161 21h39" stroke-width="4" opacity="0.65"/><path d="M19 37h60" stroke-width="4" opacity="0.65"/><path d="M161 37h60" stroke-width="4" opacity="0.65"/><path d="M51 53h28" stroke-width="4" opacity="0.65"/><path d="M161 53h28" stroke-width="4" opacity="0.65"/></g></g></g>
+  <g color="#57e0cb"><rect x="0" y="416.08" width="309.07" height="82.84" rx="15" fill="#103633" stroke="#347d74" stroke-width="1.7"/><text x="154.54" y="453.01" class="main" font-size="22">project dir</text><text x="154.54" y="477.02" class="detail" font-size="19">CLAUDE.md + .claude/</text></g>
+  <g color="#8eb5ff"><rect x="339.53" y="420.44" width="230.11" height="74.12" rx="15" fill="#192e50" stroke="#466a9d" stroke-width="1.7"/><text x="454.59" y="464.76" class="main" font-size="22">frontmatter.py</text></g>
+  <g color="#57e0cb"><rect x="599.54" y="416.08" width="289.9" height="82.84" rx="15" fill="#103633" stroke="#347d74" stroke-width="1.7"/><text x="744.49" y="453.01" class="main" font-size="22">OK / WARN / ERROR</text><text x="744.49" y="477.02" class="detail" font-size="19">exit code</text></g>
+  <g color="#57e0cb"><rect x="271.84" y="103.54" width="53.02" height="32.7" rx="8" fill="#101b2a"/><text x="298.35" y="125.89" class="label" font-size="17.5">init</text></g>
+  <g color="#8eb5ff"><rect x="391.45" y="103.54" width="93.62" height="32.7" rx="8" fill="#101b2a"/><text x="438.27" y="125.89" class="label" font-size="17.5">validate</text></g>
+  <g color="#57e0cb"><rect x="183.49" y="353.95" width="77.83" height="32.7" rx="8" fill="#101b2a"/><text x="222.41" y="376.3" class="label" font-size="17.5">writes</text></g>
+  <g color="#8eb5ff"><rect x="342.02" y="353.95" width="72.19" height="32.7" rx="8" fill="#101b2a"/><text x="378.12" y="376.3" class="label" font-size="17.5">reads</text></g>
+  <g color="#8eb5ff"><rect x="632.52" y="353.95" width="80.09" height="32.7" rx="8" fill="#101b2a"/><text x="672.56" y="376.3" class="label" font-size="17.5">report</text></g>
   </g>
 </svg>
